@@ -4,7 +4,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
-@RequestMapping
+@RequestMapping("/api/v1/central")
 public class CentralController {
 
     //Αίτημα ενός επιβάτη από διεπαφή χρήστη προς το κεντρικό σύστημα
