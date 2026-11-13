@@ -9,23 +9,27 @@ public class ElevatorController {
 
     //CentralController sends a new stop
     @PostMapping("/{elevatorId}/stops")
-    public ResponseEntity<String> addStop(@PathVariable String elevatorId, @RequestBody StopCommandDto command) {
+    public ResponseEntity<ElevatorResponseDto> addStop(@PathVariable String elevatorId, @RequestBody StopCommandDto command) {
         //Elevator saves and sends request
-        return ResponseEntity.ok("{\"status\": 200}");
+        ElevatorResponseDto response = new ElevatorResponseDto(200, "Stop added successfully");
+        return ResponseEntity.ok(response);
     }
 
     //Central controller requests elevator's status
     @GetMapping("/{elevatorId}/status")
-    public ResponseEntity<String> getStatus(@PathVariable String elevatorId) {
-        //This is a mock.We want to add weight,door status,current floor
-        return ResponseEntity.ok("{\"elevatorId\": \" " + elevatorId + "\", \"operatingState\": \"NORMAL\"}");
+    public ResponseEntity<ElevatorStatusDto> getStatus(@PathVariable String elevatorId) {
+        //This is a mock.
+        ElevatorStatusDto status = new ElevatorStatusDto(elevatorId, "NORMAL", 3, "UP", "CLOSED", 320.5);
+        return ResponseEntity.ok(status);
     }
 
     //This is for emergencies
     @PostMapping("/{elevatorId}/state")
-    public ResponseEntity<String> triggerEmergencyState(@PathVariable String elevatorId, @RequestBody StateChangeDto state) {
+    public ResponseEntity<ElevatorResponseDto> triggerEmergencyState(@PathVariable String elevatorId, @RequestBody StateChangeDto state) {
         //This is a mock
-        return ResponseEntity.ok("{\"status\": 200, \"message\": \"State updated\"}");
+
+        ElevatorResponseDto response = new ElevatorResponseDto(200, "State updated to: " + state.getState());
+        return ResponseEntity.ok(response);
     }
 
 
