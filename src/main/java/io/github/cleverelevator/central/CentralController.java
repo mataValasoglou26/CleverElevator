@@ -8,9 +8,11 @@ import org.springframework.web.bind.annotation.*;
 public class CentralController {
 
     //Αίτημα ενός επιβάτη από διεπαφή χρήστη προς το κεντρικό σύστημα
-    public ResponseEntity<String> handlingUsersRequest(@RequestBody UserRequestDto request) {
+    @PostMapping("/requests")
+    public ResponseEntity<UserResponseDto> handlingUsersRequest(@RequestBody UserRequestDto request) {
 
         //Expecting algorithm for available elevator.This is temporary!
-        return ResponseEntity.ok("{\"status\": 200, \"assignedElevator\": \"B\"}");
+        UserResponseDto response = new UserResponseDto(200, "B");
+        return ResponseEntity.ok(response);
     }
 }
