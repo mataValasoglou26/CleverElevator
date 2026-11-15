@@ -6,6 +6,8 @@ import io.github.cleverelevator.common.StopCommandDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.util.List;
+
 @RestController
 @RequestMapping("/api/v1/elevators")
 public class ElevatorController {
@@ -22,7 +24,7 @@ public class ElevatorController {
     @GetMapping("/{elevatorId}/status")
     public ResponseEntity<ElevatorStatusDto> getStatus(@PathVariable String elevatorId) {
         //This is a mock.
-        ElevatorStatusDto status = new ElevatorStatusDto(elevatorId, "NORMAL", 3, "UP", "CLOSED", 320.5);
+        ElevatorStatusDto status = new ElevatorStatusDto(elevatorId, "NORMAL", 3, "UP", "CLOSED", 320.5, List.of(5, 2, 3));
         return ResponseEntity.ok(status);
     }
 

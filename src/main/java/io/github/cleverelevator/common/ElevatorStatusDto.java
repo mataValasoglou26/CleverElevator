@@ -1,5 +1,8 @@
 package io.github.cleverelevator.common;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ElevatorStatusDto {
     //This class is for elevator status, operating state, doors, current floor and more
     private String elevatorId;
@@ -8,16 +11,18 @@ public class ElevatorStatusDto {
     private String direction;
     private String doorState;
     private double currentWeightKg;
+    private List<Integer> nextStops = new ArrayList<>();
 
     public ElevatorStatusDto() {}
 
-    public ElevatorStatusDto(String elevatorId, String operatingState, int currentFloor, String direction, String doorState, double currentWeightKg) {
+    public ElevatorStatusDto(String elevatorId, String operatingState, int currentFloor, String direction, String doorState, double currentWeightKg,  List<Integer> nextStops) {
         this.elevatorId = elevatorId;
         this.operatingState = operatingState;
         this.currentFloor = currentFloor;
         this.direction = direction;
         this.doorState = doorState;
         this.currentWeightKg = currentWeightKg;
+        this.nextStops = nextStops;
     }
 
     public String getElevatorId() {
@@ -62,5 +67,11 @@ public class ElevatorStatusDto {
         this.currentWeightKg = currentWeightKg;
     }
 
+    public List<Integer> getNextStops() {
+        return nextStops;
+    }
 
+    public void setNextStops(List<Integer> nextStops) {
+        this.nextStops = nextStops;
+    }
 }
