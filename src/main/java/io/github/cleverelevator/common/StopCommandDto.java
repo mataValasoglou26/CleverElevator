@@ -1,4 +1,4 @@
-package io.github.cleverelevator.elevator;
+package io.github.cleverelevator.common;
 
 public class StopCommandDto {
     //This class has get and set methods for a new stop

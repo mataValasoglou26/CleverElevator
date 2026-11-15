@@ -1,5 +1,7 @@
 package io.github.cleverelevator.central;
 
+import io.github.cleverelevator.common.UserRequestDto;
+import io.github.cleverelevator.common.UserResponseDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

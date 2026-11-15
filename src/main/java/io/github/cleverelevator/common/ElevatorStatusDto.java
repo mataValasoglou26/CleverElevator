@@ -1,4 +1,4 @@
-package io.github.cleverelevator.elevator;
+package io.github.cleverelevator.common;
 
 public class ElevatorStatusDto {
     //This class is for elevator status, operating state, doors, current floor and more

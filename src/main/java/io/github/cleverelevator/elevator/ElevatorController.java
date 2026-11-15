@@ -1,5 +1,8 @@
 package io.github.cleverelevator.elevator;
 
+import io.github.cleverelevator.common.ElevatorResponseDto;
+import io.github.cleverelevator.common.ElevatorStatusDto;
+import io.github.cleverelevator.common.StopCommandDto;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 

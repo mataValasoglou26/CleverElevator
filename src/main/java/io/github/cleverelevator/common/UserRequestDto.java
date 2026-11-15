@@ -1,4 +1,4 @@
-package io.github.cleverelevator.central;
+package io.github.cleverelevator.common;
 
 public class UserRequestDto {
 
