@@ -1,5 +1,7 @@
 package io.github.cleverelevator.common;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
@@ -7,10 +9,13 @@ import java.util.Properties;
 
 // Κλάση παραμέτρων του κτιρίου που διαμοιράζεται σε όλα τα υποσυστήματα.
 // Ορίζει το πλήθος ορόφων, ανελκυστήρων και τα έγκυρα όρια ορόφων.
+@Component
 public class BuildingConfig {
     private final int totalFloors;
     private final int totalElevators;
 
+    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
+    // Ο constructor με παραμέτρους προορίζεται για tests.
     // Φορτώνει τις ρυθμίσεις του κτιρίου από το αρχείο building.properties.
     public BuildingConfig() {
         Properties buildingProperties = new Properties();

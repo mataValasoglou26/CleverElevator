@@ -1,10 +1,13 @@
 package io.github.cleverelevator.common;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.util.Properties;
 
 // Κλάση ρυθμίσεων δικτύου που διαμοιράζεται σε όλα τα υποσυστήματα.
 // Ορίζει το host, τις θύρες επικοινωνίας και κατασκευάζει τις βασικές διευθύνσεις URL.
+@Component
 public class NetworkConfig {
     private static final int MAX_ELEVATORS = 20;
     private static final int MAX_ELEVATOR_INDEX = MAX_ELEVATORS - 1;
@@ -14,6 +17,8 @@ public class NetworkConfig {
     private final int evaluationPort;
     private final int elevatorBasePort;
 
+    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
+    // Ο constructor με παραμέτρους προορίζεται για tests.
     // Φορτώνει τις ρυθμίσεις δικτύου από το αρχείο building.properties.
     public NetworkConfig() {
         Properties networkProperties = new Properties();

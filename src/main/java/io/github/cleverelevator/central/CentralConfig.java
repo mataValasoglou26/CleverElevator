@@ -1,14 +1,19 @@
 package io.github.cleverelevator.central;
 
+import org.springframework.stereotype.Component;
+
 import java.io.IOException;
 import java.util.Properties;
 
 // Εσωτερικές ρυθμίσεις που αφορούν αποκλειστικά το Κεντρικό Σύστημα.
 // Διαχειρίζεται τις παραμέτρους επικοινωνίας και χρονικών ορίων (requestTimeoutMs).
 // TODO: Θα επεκταθεί με τις ρυθμίσεις του poller (pollingIntervalMs, maxConsecutiveFailures, maxStatusAgeMs) μόλις υλοποιηθεί η περιοδική παρακολούθηση των ανελκυστήρων.
+@Component
 public class CentralConfig {
     private final int requestTimeoutMs;
 
+    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
+    // Ο constructor με παραμέτρους προορίζεται για tests.
     // Φορτώνει τις ρυθμίσεις του κεντρικού συστήματος από το αρχείο central.properties.
     public CentralConfig() {
         Properties centralProperties = new Properties();
