@@ -66,7 +66,7 @@ public class BuildingConfig {
 
     // Ελέγχει αν ένας όροφος είναι έγκυρος (όχι υπόγειο και όχι πάνω από τον ανώτατο όροφο).
     public void validateFloor(int floor) {
-        if (floor < 0) {
+        if (floor < 0  ) {
             throw new InvalidFloorException("This building does not have a basement");
         }
         if (floor > getTopFloor()) {

@@ -87,14 +87,14 @@ public class NetworkConfig {
     }
 
     // Επαληθεύει ότι μια θύρα ανήκει στο έγκυρο εύρος μη δεσμευμένων θυρών (1024 - 65535).
-    private void validatePort(String name, int port) {
+    public void validatePort(String name, int port) {
         if (port < 1024 || port > 65535) {
             throw new IllegalArgumentException(name + " port must be between 1024 and 65535, received port is " + port);
         }
     }
 
     // Ελέγχει ότι μια θύρα δεν επικαλύπτεται με το εύρος θυρών που προορίζεται για τους ανελκυστήρες.
-    private void validateNoElevatorPortOverlap(String name, int port, int lastElevatorPort) {
+    public void validateNoElevatorPortOverlap(String name, int port, int lastElevatorPort) {
         if (port >= elevatorBasePort && port <= lastElevatorPort) {
             throw new IllegalArgumentException(name + " port cannot be within the elevator port range (" + elevatorBasePort + " to " + lastElevatorPort + ") received port is " + port);
         }
