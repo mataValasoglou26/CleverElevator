@@ -5,16 +5,16 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.Properties;
 
-// Εσωτερικές ρυθμίσεις που αφορούν αποκλειστικά το Κεντρικό Σύστημα.
-// Διαχειρίζεται τις παραμέτρους επικοινωνίας και χρονικών ορίων (requestTimeoutMs).
-// TODO: Θα επεκταθεί με τις ρυθμίσεις του poller (pollingIntervalMs, maxConsecutiveFailures, maxStatusAgeMs) μόλις υλοποιηθεί η περιοδική παρακολούθηση των ανελκυστήρων.
+// Internal settings that apply exclusively to the Central System.
+// Manages communication parameters and timeouts (requestTimeoutMs).
+// TODO: Will be extended with poller settings (pollingIntervalMs, maxConsecutiveFailures, maxStatusAgeMs) once periodic elevator monitoring is implemented.
 @Component
 public class CentralConfig {
     private final int requestTimeoutMs;
 
-    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
-    // Ο constructor με παραμέτρους προορίζεται για tests.
-    // Φορτώνει τις ρυθμίσεις του κεντρικού συστήματος από το αρχείο central.properties.
+    // Spring uses this (no-argument) constructor because the class has two constructors and neither has an annotation.
+    // The parameterized constructor is intended for tests.
+    // Loads the central system settings from the central.properties file.
     public CentralConfig() {
         Properties centralProperties = new Properties();
         try (var input = getClass().getClassLoader().getResourceAsStream("central.properties")) {
@@ -30,8 +30,8 @@ public class CentralConfig {
         validateParameters();
     }
 
-    // TODO: Η μέθοδος ανάγνωσης ιδιοτήτων επαναλαμβάνεται στις BuildingConfig και NetworkConfig και θα πρέπει να ενοποιηθεί σε βοηθητική κλάση.
-    // Διαβάζει μια υποχρεωτική ιδιότητα από το αρχείο και την μετατρέπει σε ακέραιο.
+    // TODO: The property reading method is duplicated in BuildingConfig and NetworkConfig and should be unified into a helper class.
+    // Reads a required property from the file and converts it to an integer.
     private static int getRequiredIntProperty(Properties centralProperties, String keyName) {
         String value = centralProperties.getProperty(keyName);
         if (value == null || value.isBlank()) {
@@ -45,13 +45,13 @@ public class CentralConfig {
         }
     }
 
-    // Εναλλακτικός constructor για χειροκίνητο ορισμό των παραμέτρων (π.χ. σε tests).
+    // Alternative constructor for manually setting parameters (e.g., in tests).
     public CentralConfig(int requestTimeoutMs) {
         this.requestTimeoutMs = requestTimeoutMs;
         validateParameters();
     }
 
-    // Ελέγχει ότι το χρονικό όριο αιτήματος είναι θετικός αριθμός.
+    // Validates that the request timeout is a positive number.
     private void validateParameters() {
         if (requestTimeoutMs <= 0) {
             throw new IllegalArgumentException("Request timeout must be greater than 0, received: " + requestTimeoutMs);

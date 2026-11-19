@@ -8,37 +8,37 @@ import org.springframework.boot.autoconfigure.SpringBootApplication;
 import java.util.Map;
 
 /**
- * Κύρια κλάση εκκίνησης του υποσυστήματος ανελκυστήρων.
- * Κάθε στιγμιότυπο δέχεται το αναγνωριστικό γράμμα του ανελκυστήρα ως όρισμα
- * και εκκινεί στη δική του αποκλειστική θύρα δικτύου.
+ * Main startup class for the elevator subsystem.
+ * Each instance receives the elevator's identifier letter as an argument
+ * and starts on its own dedicated network port.
  */
 @SpringBootApplication
 public class ElevatorApplication {
 
         public static void main(String[] args) {
-                // Φόρτωση των παραμέτρων του κτιρίου και της τοπολογίας δικτύου πριν την εκκίνηση του Spring
+                // Load building parameters and network topology before Spring starts
                 BuildingConfig buildingConfig = new BuildingConfig();
                 NetworkConfig elevatorNetwork = new NetworkConfig();
 
-                // 1. Έλεγχος ότι δόθηκε το αναγνωριστικό γράμμα του ανελκυστήρα στα ορίσματα εκκίνησης
+                // 1. Check that the elevator's identifier letter was provided in the startup arguments
                 if (args.length == 0 || args[0].isBlank()) {
                         throw new IllegalArgumentException("Elevator letter required as an argument (e.g., A, B).");
                 }
 
-                // 2. Ανάγνωση του αναγνωριστικού (ID) του ανελκυστήρα από το πρώτο όρισμα
+                // 2. Read the elevator ID from the first argument
                 String elevatorId = args[0];
 
-                // 3. Επικύρωση ότι το αναγνωριστικό ανήκει στους έγκυρους ανελκυστήρες του κτιρίου
+                // 3. Validate that the identifier belongs to the building's valid elevators
                 if (!buildingConfig.getElevatorIds().contains(elevatorId)) {
                         throw new IllegalArgumentException(
                                 "Elevator ID " + elevatorId + " does not exist. Valid values are: " + buildingConfig.getElevatorIds()
                         );
                 }
 
-                // 4. Υπολογισμός της αντίστοιχης θύρας δικτύου (π.χ. 8082 για τον Α, 8083 για τον Β)
+                // 4. Calculate the corresponding network port (e.g., 8082 for A, 8083 for B)
                 String port = String.valueOf(elevatorNetwork.getElevatorPort(elevatorId));
 
-                // 5. Ρύθμιση της θύρας και εκκίνηση του εξυπηρετητή Spring Boot
+                // 5. Configure the port and start the Spring Boot server
                 SpringApplication app = new SpringApplication(ElevatorApplication.class);
                 app.setDefaultProperties(Map.of("server.port", port));
                 app.run(args);

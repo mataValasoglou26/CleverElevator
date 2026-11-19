@@ -8,7 +8,7 @@ import java.util.Map;
 @SpringBootApplication
 public class EvaluationApplication {
     public static void main(String[] args) {
-        // Το NetworkConfig δημιουργείται εδώ πριν ξεκινήσει το Spring, γιατί η θύρα πρέπει να είναι γνωστή κατά την εκκίνηση.
+        // NetworkConfig is created here before Spring starts, because the port must be known at startup.
         NetworkConfig evaluationNetwork = new NetworkConfig();
         String port = String.valueOf(evaluationNetwork.getEvaluationPort());
         SpringApplication app = new SpringApplication(EvaluationApplication.class);

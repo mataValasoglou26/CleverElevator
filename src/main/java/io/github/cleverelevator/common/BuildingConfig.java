@@ -7,16 +7,16 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Properties;
 
-// Κλάση παραμέτρων του κτιρίου που διαμοιράζεται σε όλα τα υποσυστήματα.
-// Ορίζει το πλήθος ορόφων, ανελκυστήρων και τα έγκυρα όρια ορόφων.
+// Building configuration class shared across all subsystems.
+// Defines the number of floors, elevators, and valid floor boundaries.
 @Component
 public class BuildingConfig {
     private final int totalFloors;
     private final int totalElevators;
 
-    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
-    // Ο constructor με παραμέτρους προορίζεται για tests.
-    // Φορτώνει τις ρυθμίσεις του κτιρίου από το αρχείο building.properties.
+    // Spring uses this (no-argument) constructor because the class has two constructors and neither has an annotation.
+    // The parameterized constructor is intended for tests.
+    // Loads the building settings from the building.properties file.
     public BuildingConfig() {
         Properties buildingProperties = new Properties();
         try (var input = getClass().getClassLoader().getResourceAsStream("building.properties")) {
@@ -33,7 +33,7 @@ public class BuildingConfig {
         validateParameters();
     }
 
-    // Διαβάζει μια υποχρεωτική ιδιότητα από το αρχείο και την μετατρέπει σε ακέραιο.
+    // Reads a required property from the file and converts it to an integer.
     private int getRequiredIntProperty(Properties buildingProperties, String keyName) {
         String value = buildingProperties.getProperty(keyName);
         if (value == null || value.isBlank()) {
@@ -47,14 +47,14 @@ public class BuildingConfig {
         }
     }
 
-    // Εναλλακτικός constructor για χειροκίνητο ορισμό των παραμέτρων (π.χ. σε tests).
+    // Alternative constructor for manually setting parameters (e.g., in tests).
     public BuildingConfig(int totalFloors, int totalElevators) {
         this.totalFloors = totalFloors;
         this.totalElevators = totalElevators;
         validateParameters();
     }
 
-    // Ελέγχει ότι οι όροφοι και οι ανελκυστήρες βρίσκονται εντός των επιτρεπτών ορίων.
+    // Validates that the floors and elevators are within the allowed limits.
     private void validateParameters() {
         if (totalFloors < 3 || totalFloors > 200) {
             throw new IllegalArgumentException("Total floors must be between 3 and 200, received " + totalFloors);
@@ -64,7 +64,7 @@ public class BuildingConfig {
         }
     }
 
-    // Ελέγχει αν ένας όροφος είναι έγκυρος (όχι υπόγειο και όχι πάνω από τον ανώτατο όροφο).
+    // Checks if a floor is valid (not a basement and not above the top floor).
     public void validateFloor(int floor) {
         if (floor < 0  ) {
             throw new InvalidFloorException("This building does not have a basement");
@@ -74,7 +74,7 @@ public class BuildingConfig {
         }
     }
 
-    // Δημιουργεί τη λίστα με τα IDs των ανελκυστήρων με αλφαβητική σειρά ("A", "B", "C", ...).
+    // Generates the list of elevator IDs in alphabetical order ("A", "B", "C", ...).
     public List<String> getElevatorIds() {
         List<String> elevatorsIds = new ArrayList<>();
         for (int i = 0; i < this.totalElevators; i++) {
@@ -83,7 +83,7 @@ public class BuildingConfig {
         return elevatorsIds;
     }
 
-    // Υπολογίζει και επιστρέφει τον υψηλότερο όροφο του κτιρίου (αρίθμηση από το 0).
+    // Calculates and returns the highest floor of the building (0-indexed).
     public int getTopFloor() {
         return this.totalFloors - 1;
     }
