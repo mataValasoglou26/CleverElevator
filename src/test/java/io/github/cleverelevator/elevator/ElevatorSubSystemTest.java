@@ -61,4 +61,18 @@ public class ElevatorSubSystemTest {
 
     }
 
+    //This method tests the movement from floor 3 to floor 0
+    @Test
+    void testMoveDownToGroundFloor() {
+        elevator.setCurrentFloor(3);
+
+        motorController.moveToFloor(elevator, 0);
+        doorController.operateDoors(elevator);
+
+        assertEquals(0, elevator.getCurrentFloor());
+        assertEquals("IDLE", elevator.getOperatingState());
+        assertEquals("CLOSED", elevator.getDoorState());
+    }
+
+
 }
