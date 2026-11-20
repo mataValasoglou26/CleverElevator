@@ -28,6 +28,8 @@ public class ElevatorSubSystemTest {
         motorController = new ElevatorMotorController(safetyValidator , motionSimulator, elevatorDisplay);
         doorController = new ElevatorDoorController(elevatorDisplay, elevatorConfig);
         elevator = new ElevatorStatusDto();
+        //we are going to test the first elevator(A)
+        elevator.setElevatorId("A");
         elevator.setCurrentFloor(0);
         elevator.setDoorState("CLOSED");
         elevator.setDirection("IDLE");
