@@ -1,4 +1,5 @@
 package io.github.cleverelevator.elevator;
+
 //Elevator stop request
 public class ElevatorStopRequest {
     //Requested floor
