@@ -1,9 +1,5 @@
 package io.github.cleverelevator.ui;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import io.github.cleverelevator.common.NetworkConfig;
-import org.junit.jupiter.api.Test;
-
 import java.io.BufferedReader;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -17,10 +13,18 @@ import java.nio.charset.StandardCharsets;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+import io.github.cleverelevator.common.NetworkConfig;
+
+/**
+ * Unit tests for CLI argument parsing, dispatch flow, and HTTP error handling.
+ */
 class UserInterfaceCliTest {
 
     @Test
@@ -34,6 +38,7 @@ class UserInterfaceCliTest {
 
     @Test
     void sendsRequestAndDisplaysAssignedElevator() throws Exception {
+        // Mock HTTP 200 response with assigned elevator B
         @SuppressWarnings("unchecked")
         HttpResponse<String> mockResponse = mock(HttpResponse.class);
         when(mockResponse.statusCode()).thenReturn(200);
@@ -41,7 +46,7 @@ class UserInterfaceCliTest {
 
         HttpClient mockHttpClient = mock(HttpClient.class);
         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
-            .thenReturn(mockResponse);
+                .thenReturn(mockResponse);
 
         NetworkConfig config = new NetworkConfig("localhost", 8080, 8081, 8100);
         ElevatorDispatchClient client = new ElevatorDispatchClient(config, mockHttpClient, new ObjectMapper());
@@ -59,6 +64,7 @@ class UserInterfaceCliTest {
 
     @Test
     void clientThrowsWhenCentralReturnsErrorStatus() throws Exception {
+        // Mock HTTP 400 error response from central service
         @SuppressWarnings("unchecked")
         HttpResponse<String> mockResponse = mock(HttpResponse.class);
         when(mockResponse.statusCode()).thenReturn(400);
@@ -66,7 +72,7 @@ class UserInterfaceCliTest {
 
         HttpClient mockHttpClient = mock(HttpClient.class);
         when(mockHttpClient.send(any(HttpRequest.class), any(HttpResponse.BodyHandler.class)))
-            .thenReturn(mockResponse);
+                .thenReturn(mockResponse);
 
         NetworkConfig config = new NetworkConfig("localhost", 8080, 8081, 8100);
         ElevatorDispatchClient client = new ElevatorDispatchClient(config, mockHttpClient, new ObjectMapper());

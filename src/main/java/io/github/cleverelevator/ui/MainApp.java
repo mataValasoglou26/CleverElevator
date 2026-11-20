@@ -7,8 +7,12 @@ import java.nio.charset.StandardCharsets;
 
 import io.github.cleverelevator.common.NetworkConfig;
 
+/**
+ * Application entry point for the command-line user interface.
+ */
 public class MainApp {
     public static void main(String[] args) throws IOException {
+        // Parse installation floor and wire network configuration, REST client, and CLI loop
         int installationFloor = UserInterfaceCli.parseInstallationFloor(args);
         NetworkConfig networkConfig = new NetworkConfig();
         ElevatorDispatchClient client = new ElevatorDispatchClient(networkConfig);

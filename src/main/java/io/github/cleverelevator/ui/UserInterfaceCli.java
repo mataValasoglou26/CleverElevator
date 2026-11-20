@@ -5,6 +5,9 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.util.Objects;
 
+/**
+ * Command-line user interface for requesting an elevator from a fixed installation floor.
+ */
 public class UserInterfaceCli {
     private final int installationFloor;
     private final ElevatorDispatchClient dispatchClient;
@@ -18,16 +21,21 @@ public class UserInterfaceCli {
         this.output = Objects.requireNonNull(output, "output cannot be null");
     }
 
+    /**
+     * Parses the installation floor from positional or flag CLI arguments (e.g., "0", "--floor 0", "-f 0").
+     */
     public static int parseInstallationFloor(String[] args) {
         if (args == null || args.length == 0) {
             throw new IllegalArgumentException("Installation floor argument is required (e.g., 0 or --floor 0).");
         }
+
         String rawFloor;
         if (args.length >= 2 && ("--floor".equals(args[0]) || "-f".equals(args[0]))) {
             rawFloor = args[1];
         } else {
             rawFloor = args[0];
         }
+
         try {
             return Integer.parseInt(rawFloor.trim());
         } catch (NumberFormatException e) {
@@ -35,6 +43,9 @@ public class UserInterfaceCli {
         }
     }
 
+    /**
+     * Runs the interactive console loop until the user quits or input stream ends.
+     */
     public void run() throws IOException {
         output.println("Installation floor: " + installationFloor);
         while (true) {
@@ -52,6 +63,7 @@ public class UserInterfaceCli {
                 continue;
             }
 
+            // Validate integer destination floor input
             final int destinationFloor;
             try {
                 destinationFloor = Integer.parseInt(trimmed);
@@ -60,6 +72,7 @@ public class UserInterfaceCli {
                 continue;
             }
 
+            // Avoid unnecessary dispatch request when source and destination are identical
             if (destinationFloor == installationFloor) {
                 output.println("Destination floor is the same as installation floor (" + installationFloor + ").");
                 continue;
