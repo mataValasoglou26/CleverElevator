@@ -9,7 +9,7 @@ import org.springframework.web.bind.annotation.*;
 @RequestMapping("/api/v1/central")
 public class CentralController {
 
-    //Αίτημα ενός επιβάτη από διεπαφή χρήστη προς το κεντρικό σύστημα
+    // Passenger request from a user interface to the central system
     @PostMapping("/requests")
     public ResponseEntity<UserResponseDto> handlingUsersRequest(@RequestBody UserRequestDto request) {
 

@@ -5,8 +5,8 @@ import org.springframework.stereotype.Component;
 import java.io.IOException;
 import java.util.Properties;
 
-// Κλάση ρυθμίσεων δικτύου που διαμοιράζεται σε όλα τα υποσυστήματα.
-// Ορίζει το host, τις θύρες επικοινωνίας και κατασκευάζει τις βασικές διευθύνσεις URL.
+// Network configuration class shared across all subsystems.
+// Defines the host, communication ports, and builds base URLs.
 @Component
 public class NetworkConfig {
     private static final int MAX_ELEVATORS = 20;
@@ -17,9 +17,9 @@ public class NetworkConfig {
     private final int evaluationPort;
     private final int elevatorBasePort;
 
-    // Το Spring χρησιμοποιεί αυτόν τον constructor (χωρίς παραμέτρους) γιατί η κλάση έχει δύο constructors και κανένας δεν έχει annotation.
-    // Ο constructor με παραμέτρους προορίζεται για tests.
-    // Φορτώνει τις ρυθμίσεις δικτύου από το αρχείο building.properties.
+    // Spring uses this (no-argument) constructor because the class has two constructors and neither has an annotation.
+    // The parameterized constructor is intended for tests.
+    // Loads the network settings from the building.properties file.
     public NetworkConfig() {
         Properties networkProperties = new Properties();
         try (var input = getClass().getClassLoader().getResourceAsStream("building.properties")) {
@@ -37,8 +37,8 @@ public class NetworkConfig {
 
         validateParameters();
     }
-    // TODO: Οι δύο παρακάτω μέθοδοι επαναλαμβάνονται στην BuildingConfig και θα πρέπει να ενοποιηθούν σε βοηθητική κλάση.
-    // Διαβάζει μια υποχρεωτική ιδιότητα από το αρχείο και την μετατρέπει σε ακέραιο.
+    // TODO: The two methods below are duplicated in BuildingConfig and should be unified into a helper class.
+    // Reads a required property from the file and converts it to an integer.
     private static int getRequiredIntProperty(Properties networkProperties, String keyName) {
         String value = getRequiredStringProperty(networkProperties, keyName);
         try {
@@ -48,7 +48,7 @@ public class NetworkConfig {
         }
     }
 
-    // Διαβάζει μια υποχρεωτική ιδιότητα από το αρχείο και την μετατρέπει σε String.
+    // Reads a required property from the file and converts it to a String.
     private static String getRequiredStringProperty(Properties networkProperties, String keyName) {
         String value = networkProperties.getProperty(keyName);
         if (value == null || value.isBlank()) {
@@ -57,7 +57,7 @@ public class NetworkConfig {
         return value.trim();
     }
 
-    // Εναλλακτικός constructor για χειροκίνητο ορισμό των παραμέτρων δικτύου (π.χ. σε tests).
+    // Alternative constructor for manually setting network parameters (e.g., in tests).
     public NetworkConfig(String host, int centralPort, int evaluationPort, int elevatorBasePort) {
         this.host = host;
         this.centralPort = centralPort;
@@ -66,7 +66,7 @@ public class NetworkConfig {
         validateParameters();
     }
 
-    // Ελέγχει ότι το host δεν είναι κενό και ότι οι θύρες βρίσκονται εντός επιτρεπτών ορίων χωρίς επικαλύψεις.
+    // Validates that the host is not blank and that ports are within allowed ranges without overlaps.
     private void validateParameters() {
         if (host == null || host.isBlank()) {
             throw new IllegalArgumentException("host cannot be null or blank");
@@ -86,14 +86,14 @@ public class NetworkConfig {
         validateNoElevatorPortOverlap("evaluation", evaluationPort, lastElevatorPort);
     }
 
-    // Επαληθεύει ότι μια θύρα ανήκει στο έγκυρο εύρος μη δεσμευμένων θυρών (1024 - 65535).
+    // Verifies that a port belongs to the valid range of non-reserved ports (1024 - 65535).
     public void validatePort(String name, int port) {
         if (port < 1024 || port > 65535) {
             throw new IllegalArgumentException(name + " port must be between 1024 and 65535, received port is " + port);
         }
     }
 
-    // Ελέγχει ότι μια θύρα δεν επικαλύπτεται με το εύρος θυρών που προορίζεται για τους ανελκυστήρες.
+    // Checks that a port does not overlap with the port range reserved for elevators.
     public void validateNoElevatorPortOverlap(String name, int port, int lastElevatorPort) {
         if (port >= elevatorBasePort && port <= lastElevatorPort) {
             throw new IllegalArgumentException(name + " port cannot be within the elevator port range (" + elevatorBasePort + " to " + lastElevatorPort + ") received port is " + port);
@@ -112,7 +112,7 @@ public class NetworkConfig {
         return evaluationPort;
     }
 
-    // Υπολογίζει τη θύρα ενός ανελκυστήρα βάσει του αναγνωριστικού του γράμματος ("A" έως "T").
+    // Calculates an elevator's port based on its letter identifier ("A" to "T").
     public int getElevatorPort(String elevatorId) {
         if (elevatorId == null || elevatorId.isBlank()) {
             throw new IllegalArgumentException("elevator id cannot be null or blank, received: " + elevatorId);
@@ -128,22 +128,22 @@ public class NetworkConfig {
         return elevatorBasePort + id - 'A';
     }
 
-    // Κατασκευάζει τη βασική διεύθυνση URL συνδυάζοντας το host και τη δοθείσα θύρα.
+    // Builds the base URL by combining the host and the given port.
     private String buildUrl(int port) {
         return "http://" + host + ":" + port;
     }
 
-    // Επιστρέφει τη βασική διεύθυνση URL του κεντρικού συστήματος ελέγχου.
+    // Returns the base URL of the central control system.
     public String getCentralUrl() {
         return buildUrl(centralPort);
     }
 
-    // Επιστρέφει τη βασική διεύθυνση URL του συστήματος αξιολόγησης.
+    // Returns the base URL of the evaluation system.
     public String getEvaluationUrl() {
         return buildUrl(evaluationPort);
     }
 
-    // Επιστρέφει τη βασική διεύθυνση URL ενός συγκεκριμένου ανελκυστήρα βάσει του ID του.
+    // Returns the base URL of a specific elevator based on its ID.
     public String getElevatorUrl(String elevatorId) {
         return buildUrl(getElevatorPort(elevatorId));
     }

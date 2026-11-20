@@ -10,8 +10,8 @@ import java.util.Map;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
-// Υπηρεσία κατανομής αιτημάτων του Κεντρικού Συστήματος.
-// Επικυρώνει τα αιτήματα των επιβατών, αναθέτει την επιλογή στον αλγόριθμο και αποστέλλει την εντολή στάσης.
+// Dispatch service of the Central System.
+// Validates passenger requests, delegates selection to the algorithm, and sends the stop command.
 @Service
 public class CentralDispatchService {
     private static final String NORMAL_STATE = "NORMAL";
@@ -21,18 +21,18 @@ public class CentralDispatchService {
     private final DispatchAlgorithm algorithm;
     private final ElevatorRestClient elevatorClient;
 
-    // Constructor με έγχυση εξαρτήσεων για κανονική εκτέλεση και δοκιμές (tests).
+    // Constructor with dependency injection for normal execution and tests.
     public CentralDispatchService(BuildingConfig building, DispatchAlgorithm algorithm, ElevatorRestClient elevatorClient) {
         this.building = building;
         this.algorithm = algorithm;
         this.elevatorClient = elevatorClient;
     }
 
-    // Επεξεργάζεται το αίτημα επιβάτη, καλεί τον αλγόριθμο για την ανάθεση ανελκυστήρα και του στέλνει την εντολή κίνησης.
+    // Processes the passenger request, calls the algorithm to assign an elevator, and sends it the movement command.
     public String assignElevator(UserRequestDto userRequest) {
         Objects.requireNonNull(userRequest, "User request cannot be null");
 
-        // Έλεγχος εγκυρότητας των ορόφων προέλευσης και προορισμού.
+        // Validate source and destination floors.
         building.validateFloor(userRequest.getSourceFloor());
         building.validateFloor(userRequest.getDestinationFloor());
 
@@ -40,8 +40,8 @@ public class CentralDispatchService {
             throw new InvalidFloorException("Source and destination floor are the same: " + userRequest.getSourceFloor());
         }
 
-        // TODO: Να προστεθεί συγχρονισμός (lock) κατά την ανάγνωση καταστάσεων και την αποστολή εντολών όταν ενσωματωθεί το ElevatorRegistry.
-        // Φιλτράρισμα μόνο των ανελκυστήρων που βρίσκονται σε κανονική λειτουργία (NORMAL) διατηρώντας τη σειρά.
+        // TODO: Add synchronization (lock) when reading statuses and sending commands once ElevatorRegistry is integrated.
+        // Filter only elevators in normal operation (NORMAL) while preserving order.
         Map<String, ElevatorStatusDto> availableElevators = getMockStatusMap().entrySet().stream()
                 .filter(entry -> NORMAL_STATE.equals(entry.getValue().getOperatingState()))
                 .collect(Collectors.toMap(
@@ -55,21 +55,21 @@ public class CentralDispatchService {
             throw new NoElevatorAvailableException("No available elevators in NORMAL state for source floor " + userRequest.getSourceFloor());
         }
 
-        // Κλήση του αλγορίθμου για την ανάθεση ανελκυστήρα και έλεγχος εγκυρότητας του αποτελέσματος.
+        // Call the algorithm to assign an elevator and validate the result.
         String selectedElevatorId = algorithm.selectElevator(availableElevators, userRequest);
         if (selectedElevatorId == null || !availableElevators.containsKey(selectedElevatorId)) {
             throw new IllegalStateException("Algorithm returned an invalid or unavailable elevator id: " + selectedElevatorId);
         }
 
-        // Δημιουργία και αποστολή της εντολής στάσης στον επιλεγμένο ανελκυστήρα.
+        // Create and send the stop command to the selected elevator.
         StopCommandDto stopCommand = new StopCommandDto(userRequest.getSourceFloor(), userRequest.getDestinationFloor());
         elevatorClient.sendStopCommand(selectedElevatorId, stopCommand);
 
         return selectedElevatorId;
     }
 
-    // TEMPORAL: Θα αντικατασταθεί από το ElevatorRegistry.
-    // Δημιουργεί εικονικές καταστάσεις για όλους τους ανελκυστήρες του κτιρίου βάσει της διαμόρφωσης.
+    // TEMPORARY: Will be replaced by ElevatorRegistry.
+    // Generates mock statuses for all building elevators based on configuration.
     private Map<String, ElevatorStatusDto> getMockStatusMap() {
         Map<String, ElevatorStatusDto> mockElevatorStatus = new LinkedHashMap<>();
         List<String> elevatorIds = building.getElevatorIds();
