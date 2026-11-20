@@ -73,6 +73,4 @@ public class ElevatorSubSystemTest {
         assertEquals("IDLE", elevator.getOperatingState());
         assertEquals("CLOSED", elevator.getDoorState());
     }
-
-
 }
