@@ -1,5 +1,6 @@
-package io.github.cleverelevator;
+package io.github.cleverelevator.elevator;
 import io.github.cleverelevator.common.ElevatorStatusDto;
+import org.springframework.stereotype.Component;
 
 @Component
 /* Προσομοίωση λειτουργίας/τρέχουσας κατάστασης ανελκυστήρσ */
