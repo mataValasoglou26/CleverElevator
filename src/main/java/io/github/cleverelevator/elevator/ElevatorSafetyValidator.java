@@ -3,24 +3,27 @@ package io.github.cleverelevator.elevator;
 import io.github.cleverelevator.common.BuildingConfig;
 import io.github.cleverelevator.common.ElevatorStatusDto;
 import org.springframework.stereotype.Component;
+import org.springframework.beans.factory.annotation.Autowired;
+import java.util.List;
 
 /*This class checks if the elevator can start/function */
 @Component 
 public class ElevatorSafetyValidator {
 
-    private final BuildingConfig buildingConfig;
+    private final List<ElevatorSafetyRule> rules;
+
+    @Autowired
+    public ElevatorSafetyValidator(List<ElevatorSafetyRule> rules) {
+        this.rules = rules;
+    }
 
     public ElevatorSafetyValidator(BuildingConfig buildingConfig) {
-        this.buildingConfig = buildingConfig;
+        this.rules = List.of(new DoorClosedRule(), new FloorBoundsRule(buildingConfig), new WeightLimitRule(1000.0));
     }
 
     public void validateCanMove(ElevatorStatusDto elevator, int targetFloor) {
-        //checking if the floor is valid
-        buildingConfig.validateFloor(targetFloor);
-
-       //checking if the doors are closed
-        if(!"CLOSED".equals(elevator.getDoorState())) {
-            throw new IllegalStateException("Cannot move elevator when the doors are " + elevator.getDoorState());
-        }    
+        for (ElevatorSafetyRule rule : rules) {
+            rule.validate(elevator, targetFloor);
+        }
     }
 }
