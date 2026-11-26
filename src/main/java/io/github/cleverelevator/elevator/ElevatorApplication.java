@@ -4,6 +4,7 @@ import io.github.cleverelevator.common.BuildingConfig;
 import io.github.cleverelevator.common.NetworkConfig;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
+import org.springframework.scheduling.annotation.EnableScheduling;
 
 import java.util.Map;
 
@@ -13,6 +14,7 @@ import java.util.Map;
  * and starts on its own dedicated network port.
  */
 @SpringBootApplication
+@EnableScheduling
 public class ElevatorApplication {
 
         public static void main(String[] args) {
