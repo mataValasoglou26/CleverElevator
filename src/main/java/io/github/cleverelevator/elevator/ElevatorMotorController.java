@@ -22,7 +22,7 @@ public class ElevatorMotorController {
         safetyValidator.validateCanMove(elevator, targetFloor);
 
         if (elevator.getCurrentFloor() == targetFloor) {
-            motionSimulator.stop (elevator, "IDLE");
+            motionSimulator.stop (elevator, "NORMAL");
             return;
         }
 
@@ -35,7 +35,7 @@ public class ElevatorMotorController {
         safetyValidator.validateCanMove(elevator, targetFloor);
 
         if (elevator.getCurrentFloor() == targetFloor){
-            motionSimulator.stop(elevator, "IDLE");
+            motionSimulator.stop(elevator, "NORMAL");
             return;
         }
 
@@ -50,14 +50,14 @@ public class ElevatorMotorController {
             motionSimulator.moveSingleStep(elevator, direction);
 
             if (elevator.getCurrentFloor() == targetFloor) {
-                motionSimulator.stop(elevator, "IDLE");
+                motionSimulator.stop(elevator, "NORMAL");
             } else {
                 display.printStatus(elevator);
             }
 
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
-            motionSimulator.stop(elevator, "STOPPED");
+            motionSimulator.stop(elevator, "EMERGENCY_STOP");
             System.out.println("Technical issue");
         }
     }
