@@ -17,10 +17,7 @@ public class ElevatorMotionSimulator {
 
     public void moveSingleStep(ElevatorStatusDto elevator, String direction) throws InterruptedException {
         elevator.setDirection(direction);
-        if(!"MOVING".equals(elevator.getOperatingState())) {
-            elevator.setOperatingState("MOVING");
-            display.printStatus(elevator);
-        }
+        display.printStatus(elevator);
 
         Thread.sleep(config.getFloorTravelTimeMs());
         int step;
