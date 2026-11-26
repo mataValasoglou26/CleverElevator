@@ -33,7 +33,7 @@ public class ElevatorSubSystemTest {
         elevator.setCurrentFloor(0);
         elevator.setDoorState("CLOSED");
         elevator.setDirection("IDLE");
-        elevator.setOperatingState("IDLE");
+        elevator.setOperatingState("NORMAL");
     }
 
     //this method tests the movement from floor 0 to floor 3 and if the doors are operating properly
@@ -43,7 +43,7 @@ public class ElevatorSubSystemTest {
         doorController.operateDoors(elevator);
 
         assertEquals(3, elevator.getCurrentFloor());
-        assertEquals("IDLE", elevator.getOperatingState());
+        assertEquals("NORMAL", elevator.getOperatingState());
         assertEquals("CLOSED", elevator.getDoorState());
     }
 
@@ -70,7 +70,7 @@ public class ElevatorSubSystemTest {
         doorController.operateDoors(elevator);
 
         assertEquals(0, elevator.getCurrentFloor());
-        assertEquals("IDLE", elevator.getOperatingState());
+        assertEquals("NORMAL", elevator.getOperatingState());
         assertEquals("CLOSED", elevator.getDoorState());
     }
 }
