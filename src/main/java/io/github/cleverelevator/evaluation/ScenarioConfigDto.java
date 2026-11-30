@@ -16,7 +16,7 @@ public class ScenarioConfigDto {
     }
 
     public int getTotalFloors() {
-        return totalElevators;
+        return totalFloors;
     }
 
     public String getPassengerTrafficScenario() {
@@ -28,11 +28,11 @@ public class ScenarioConfigDto {
     }
 
     public void setTotalElevators(int totalElevators) {
-        this.totalFloors = totalElevators;
+        this.totalElevators = totalElevators;
     }
 
-    public void setTotalFloors(int totalElevators) {
-        this.totalFloors = totalElevators;
+    public void setTotalFloors(int totalFloors) {
+        this.totalFloors = totalFloors;
     }
 
     public void setPassengerTrafficScenario(String passengerTrafficScenario) {
